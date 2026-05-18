@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- Live Deployment & Security Headers Configured by: Nume Prenume | Clasa | Data: 15.05.2026 -->
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Zen Yoga</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">
+        <img src="assets/img/logo.png" alt="Logo Zen Yoga">
+    </div>
+
+    <nav>
+        <a href="#acasa">Acasă</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#despre">Despre</a>
+        <a href="#inregistrare">Înregistrare</a>
+        <a href="#preturi">Prețuri</a>
+        <a href="#media">Video & Hartă</a>
+        <a href="#contact">Contact</a>
+        <a href="system-control.html" style="color: var(--color-text-nav); font-weight:700;">⚙️ System</a>
+    </nav>
+</header>
+
+<!-- ACASA -->
+<section id="acasa" class="hero">
+    <h1>Zen Yoga: Sănătatea ta în mâinile noastre</h1>
+
+    <div class="hero-content">
+        <div class="img-box">
+            <img src="assets/img/hero.jpg" alt="Yoga">
+        </div>
+
+        <div class="text-box">
+            <p>
+                La Zen Yoga, credem că echilibrul dintre corp și minte este cheia unei vieți sănătoase.
+                Oferim programe de yoga adaptate pentru toate nivelurile, într-un mediu relaxant și prietenos.
+                Indiferent dacă ești începător sau avansat, te vom ghida pas cu pas.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="servicii" class="servicii">
+    <h2>Serviciile noastre</h2>
+
+    <div class="cards">
+
+        <article class="card" style="--i:0">
+            <img src="assets/img/plan1.png" alt="Plan Yoga">
+            <h3>Plan Yoga</h3>
+            <p>
+                Yoga combină mișcarea cu respirația pentru a îmbunătăți flexibilitatea,
+                echilibrul și starea de relaxare. Potrivită pentru orice nivel.
+            </p>
+        </article>
+
+        <article class="card" style="--i:1">
+            <img src="assets/img/plan2.png" alt="Plan Meditatie">
+            <h3>Plan Meditație</h3>
+            <p>
+                Meditația reduce stresul și îmbunătățește concentrarea.
+                O metodă simplă pentru liniște și echilibru interior.
+            </p>
+        </article>
+
+        <article class="card" style="--i:2">
+            <img src="assets/img/plan3.png" alt="Plan Pilates">
+            <h3>Plan Pilates</h3>
+            <p>
+                Pilates ajută la tonifierea corpului și îmbunătățirea posturii. Exerciții controlate,
+                ideale pentru un corp sănătos.
+            </p>
+        </article>
+
+        <article class="card" style="--i:3">
+            <img src="assets/img/plan4.png" alt="Plan Respiratie">
+            <h3>Plan Respirație</h3>
+            <p>
+                Tehnicile de respirație (pranayama) îmbunătățesc capacitatea pulmonară
+                și aduc calm și claritate mentală rapidă.
+            </p>
+        </article>
+
+        <article class="card" style="--i:4">
+            <img src="assets/img/plan5.png" alt="Plan Detox">
+            <h3>Plan Detox & Wellness</h3>
+            <p>
+                Combinație de mișcare ușoară, meditație și nutriție conștientă pentru
+                a-ți revitaliza corpul și mintea din interior.
+            </p>
+        </article>
+
+        <article class="card" style="--i:5">
+            <img src="assets/img/plan6.png" alt="Plan Prenatal">
+            <h3>Yoga Prenatală</h3>
+            <p>
+                Program specializat pentru viitoarele mămici, focusat pe relaxare,
+                respirație și pregătirea corpului pentru naștere.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="big-text">
+        <p>
+            La Zen Yoga oferim o gamă variată de servicii menite să îți îmbunătățească
+            starea fizică și mentală. Fie că dorești relaxare, tonifiere sau echilibru interior,
+            avem soluția potrivită pentru tine.
+        </p>
+    </div>
+</section>
+
+<!-- DESPRE -->
+<section id="despre" class="despre">
+    <h2>Despre noi</h2>
+
+    <div class="despre-content">
+        <div class="circle">
+            <img src="assets/img/despre.jpg" alt="Instructor">
+        </div>
+
+        <div class="text-box">
+            <p>
+                Zen Yoga este un centru dedicat sănătății și armoniei.
+                Instructorii noștri au experiență și pasiune pentru ceea ce fac,
+                oferind suport fiecărui participant. Ne dorim să creăm un spațiu
+                unde fiecare persoană se poate regăsi și evolua.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="inregistrare" class="contact-section">
+
+    <div class="registration-box">
+
+        <div class="form-card">
+
+            <div class="form-header">
+                <h2>Trimite-ne un mesaj</h2>
+                <p>
+                    Completează formularul și te vom contacta cât mai rapid.
+                </p>
+            </div>
+
+            <form id="contactForm">
+
+                <fieldset>
+
+                    <legend>Date Personale</legend>
+
+                    <div class="floating-group">
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            placeholder=" "
+                            required
+                            autocomplete="name"
+                            minlength="3"
+                            maxlength="60"
+                            pattern="[A-Za-zăâîșțĂÂÎȘȚ ]{3,60}"
+                            title="Doar litere și spații, minim 3 caractere">
+
+                        <label for="fullname">
+                            Nume complet
+                        </label>
+
+                        <span class="error-msg">
+                            Introdu minim 3 litere (doar litere).
+                        </span>
+
+                    </div>
+
+                    <div class="floating-group">
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder=" "
+                            required
+                            autocomplete="email"
+                            maxlength="80"
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            title="Format valid: exemplu@domeniu.com">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <span class="error-msg">
+                            Introdu un email valid (ex: nume@domeniu.com).
+                        </span>
+
+                    </div>
+
+                </fieldset>
+
+            
+                <fieldset>
+
+                    <legend>Detalii Mesaj</legend>
+
+                    <div class="floating-group">
+
+                        <select required>
+                            <option value=""></option>
+                            <option>Respirație</option>
+                            <option>Yoga Prenatală</option>
+                            <option>Yoga</option>
+                            <option>Pilates</option>
+                            <option>Meditație</option>
+                            <option>Detox</option>
+                        </select>
+
+                        <label>
+                            Tip serviciu
+                        </label>
+
+                        <span class="error-msg">
+                            Selectează un serviciu.
+                        </span>
+
+                    </div>
+
+                    <div class="floating-group">
+
+                        <textarea
+                            maxlength="300"
+                            placeholder=" "
+                            required></textarea>
+
+                        <label>
+                            Mesajul tău
+                        </label>
+
+                        <span class="char-limit">
+                            Maxim 300 caractere
+                        </span>
+
+                        <span class="error-msg">
+                            Completează mesajul.
+                        </span>
+
+                    </div>
+
+                </fieldset>
+
+                <button type="submit" class="submit-btn">
+                    Trimite Mesajul
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- LISTA DE PRETURI -->
+<section id="preturi" class="preturi-section">
+    <h2>Lista de Prețuri &amp; Orar Consultații</h2>
+    <h3 class="preturi-subtitle">Program și Servicii Zen Yoga</h3>
+
+    <div class="table-wrapper">
+        <table class="preturi-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Zi</th>
+                    <th colspan="3">Consultații</th>
+                    <th colspan="2">Prețuri</th>
+                </tr>
+                <tr>
+                    <th>Ora</th>
+                    <th>Instructor</th>
+                    <th>Sala</th>
+                    <th>Individual</th>
+                    <th>Abonament</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="row-highlight">
+                    <td rowspan="2" class="zi-cell"><strong>Luni</strong></td>
+                    <td>08:00</td>
+                    <td>Maria</td>
+                    <td>A1</td>
+                    <td>300 MDL</td>
+                    <td>1200 MDL</td>
+                </tr>
+                <tr class="row-highlight">
+                    <td>18:00</td>
+                    <td>Andrei</td>
+                    <td>B2</td>
+                    <td>350 MDL</td>
+                    <td>1300 MDL</td>
+                </tr>
+                <tr>
+                    <td class="zi-cell">Marți</td>
+                    <td>10:00</td>
+                    <td>Elena</td>
+                    <td>A2</td>
+                    <td>250 MDL</td>
+                    <td>1100 MDL</td>
+                </tr>
+                <tr class="row-gratuit">
+                    <td class="zi-cell">Miercuri</td>
+                    <td colspan="3"><strong>Ziua ușilor deschise</strong></td>
+                    <td colspan="2"><strong>Gratuit</strong></td>
+                </tr>
+                <tr>
+                    <td class="zi-cell">Joi</td>
+                    <td>14:00</td>
+                    <td>Victor</td>
+                    <td>C1</td>
+                    <td>300 MDL</td>
+                    <td>1200 MDL</td>
+                </tr>
+                <tr>
+                    <td class="zi-cell">Vineri</td>
+                    <td>16:00</td>
+                    <td>Ana</td>
+                    <td>B1</td>
+                    <td>320 MDL</td>
+                    <td>1250 MDL</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- SECTIUNEA VIDEO & HARTA -->
+<section id="media" class="media-section">
+    <div class="media-container">
+
+        <div class="media-block">
+            <h2 class="media-title">Descoperă Lumea Zen Yoga</h2>
+            <p class="media-subtitle">O privire în atmosfera și practica noastră</p>
+            <div class="video-wrapper">
+                <iframe
+                    src="https://www.youtube.com/embed/v7AYKMP6rOE"
+                    title="Zen Yoga - Video de Prezentare"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="media-block">
+            <h2 class="media-title">Unde Ne Găsești</h2>
+            <p class="media-subtitle">Strada Yoga, nr. 12, Chișinău, Moldova</p>
+            <div class="map-wrapper">
+                <iframe
+                    src="https://maps.google.com/maps?q=Chisinau+Moldova&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    title="Locația Zen Yoga"
+                    frameborder="0"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-info">
+        <div class="contact-card">
+            <div class="contact-column">
+                <h3 class="accent-title">Contact</h3>
+                <br>
+                <p>Telefon: +373 68 844 222</p>
+                <p>Program: Lun-Vin 08:00 - 20:00</p>
+            </div>
+            
+            <div class="contact-column">
+                <p>Adresă: Strada Yoga, nr. 12, Chișinău</p>
+                <p>Email: zen.yoga@gmail.com</p>
+            </div>
+        </div>
+
+    </div>
+</footer>

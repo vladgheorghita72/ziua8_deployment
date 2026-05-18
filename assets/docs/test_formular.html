@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formular de Înregistrare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --theme-bg: #4a2e2e;
+      --brown-dark:  #4a2e2e;
+      --brown-mid:   #5c3a3a;
+      --brown-light: #8a6060;
+      --cream:       #f5f0eb;
+      --cream-dark:  #e0d8d0;
+      --green:       #3d6b4f;
+      --green-light: #5a8a68;
+      --white:       #ffffff;
+      --error:       #c06050;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--theme-bg);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      transition: background-color 0.5s ease;
+    }
+
+    /* subtle texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── CARD ── */
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--cream);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.2);
+      overflow: hidden;
+      animation: rise 0.65s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARD HEADER ── */
+    .card-header {
+      background: var(--brown-dark);
+      padding: 2rem 2.5rem 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green-light);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .card-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .card-header h1 em {
+      font-style: italic;
+      color: var(--cream-dark);
+    }
+
+    .header-divider {
+      width: 36px;
+      height: 2px;
+      background: var(--green-light);
+      border-radius: 2px;
+      margin-top: 1rem;
+    }
+
+    /* ── CARD BODY ── */
+    .card-body {
+      padding: 2rem 2.5rem 2.2rem;
+    }
+
+    /* ── FIELDS ── */
+    .field {
+      margin-bottom: 1.4rem;
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+    .field:nth-child(1) { animation-delay: 0.2s; }
+    .field:nth-child(2) { animation-delay: 0.3s; }
+    .field:nth-child(3) { animation-delay: 0.4s; }
+    .field:nth-child(4) { animation-delay: 0.5s; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    label {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 0.45rem;
+      transition: color 0.2s;
+    }
+
+    .field:focus-within label { color: var(--green); }
+
+    .input-wrap { position: relative; }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"] {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 10px;
+      color: var(--brown-dark);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      padding: 0.75rem 2.4rem 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]::placeholder,
+    input[type="password"]::placeholder {
+      color: #b8a8a0;
+      font-weight: 300;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="date"]:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(61,107,79,0.15);
+    }
+
+    input[type="text"]:valid:not(:placeholder-shown),
+    input[type="password"]:valid:not(:placeholder-shown),
+    input[type="date"]:valid:not(:placeholder-shown) {
+      border-color: var(--green-light);
+    }
+
+    input[type="text"]:invalid:not(:placeholder-shown),
+    input[type="password"]:invalid:not(:placeholder-shown) {
+      border-color: var(--error);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0.4;
+      cursor: pointer;
+    }
+
+    .check {
+      position: absolute;
+      right: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    input:valid:not(:placeholder-shown) + .check  { opacity: 1; color: var(--green); }
+
+    .hint {
+      font-size: 0.68rem;
+      color: var(--brown-light);
+      margin-top: 0.35rem;
+      font-weight: 300;
+    }
+
+    /* Password rules */
+    .pwd-rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.25rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .rule {
+      font-size: 0.64rem;
+      color: #b09080;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+
+    .rule::before { content: '○'; font-size: 0.45rem; }
+    .rule.ok { color: var(--green); }
+    .rule.ok::before { content: '●'; }
+
+    /* Color row */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--white);
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .color-row:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(61,107,79,0.15);
+    }
+
+    input[type="color"] {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; border-radius: 50%; }
+    input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(0,0,0,0.1); border-radius: 50%; }
+
+    .color-meta { font-size: 0.78rem; color: var(--brown-light); font-weight: 300; }
+    #colorHex { font-weight: 700; color: var(--brown-dark); margin-left: 0.2rem; font-size: 0.78rem; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--green);
+      border: none;
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(61,107,79,0.35);
+    }
+
+    .submit-btn:hover {
+      background: var(--green-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(61,107,79,0.45);
+    }
+
+    .submit-btn:active { transform: translateY(0); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.62rem;
+      color: var(--brown-light);
+      margin-top: 1.2rem;
+      letter-spacing: 0.04em;
+      font-weight: 300;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--green);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s;
+      z-index: 200;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="card-header">
+    <div class="eyebrow">Zen Yoga · Studio &amp; Wellness</div>
+    <h1>Formular de<br/><em>Înregistrare</em></h1>
+    <div class="header-divider"></div>
+  </div>
+
+  <div class="card-body">
+    <form id="regForm" novalidate>
+
+      <!-- 1. Username -->
+      <div class="field">
+        <label for="username">Utilizator</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="ex: maria01"
+            required
+            minlength="5"
+            pattern="[a-z0-9]{5,}"
+            autocomplete="username"
+          />
+          <span class="check" aria-hidden="true">✓</span>
+        </div>
+        <p class="hint">Minim 5 caractere · doar litere mici și cifre</p>
+      </div>
+
+      <!-- 2. Password -->
+      <div class="field">
+        <label for="password">Parolă</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minim 8 caractere"
+            required
+            pattern="(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-_=+\[\]{};':&quot;\\|,.<>/?`~]).{8,}"
+          />
+          <span class="check" aria-hidden="true">✓</span>
+        </div>
+        <div class="pwd-rules">
+          <span class="rule" id="r-len">minim 8 caractere</span>
+          <span class="rule" id="r-upper">o literă MARE</span>
+          <span class="rule" id="r-num">un număr</span>
+          <span class="rule" id="r-sym">un simbol (!@#…)</span>
+        </div>
+      </div>
+
+      <!-- 3. Date -->
+      <div class="field">
+        <label for="dataPrezentare">Data Rezervării</label>
+        <div class="input-wrap">
+          <input
+            type="date"
+            id="dataPrezentare"
+            name="dataPrezentare"
+            required
+            min="2026-05-01"
+            max="2026-05-31"
+          />
+          <span class="check" aria-hidden="true">✓</span>
+        </div>
+        <p class="hint">Disponibil exclusiv în luna Mai 2026</p>
+      </div>
+
+      <!-- 4. Color -->
+      <div class="field">
+        <label>Culoare Temă Fundal</label>
+        <div class="color-row">
+          <input
+            type="color"
+            id="culoareTema"
+            name="culoareTema"
+            value="#4a2e2e"
+            aria-label="Alege culoarea de fundal"
+          />
+          <span class="color-meta">Fundal curent: <span id="colorHex">#4a2e2e</span></span>
+        </div>
+        <p class="hint">Modifică culoarea de fundal a paginii în timp real</p>
+      </div>
+
+      <button type="submit" class="submit-btn">Rezervă Acum</button>
+    </form>
+
+    <p class="footer-note">Toate câmpurile sunt obligatorii</p>
+  </div>
+</div>
+
+<div id="toast">✓ Rezervare trimisă cu succes!</div>
+
+<script>
+  /* Color picker */
+  const colorInput = document.getElementById('culoareTema');
+  const colorHex   = document.getElementById('colorHex');
+
+  colorInput.addEventListener('input', () => {
+    const v = colorInput.value;
+    document.body.style.backgroundColor = v;
+    colorHex.textContent = v;
+  });
+
+  /* Password live rules */
+  const pwdInput = document.getElementById('password');
+  const ruleMap = {
+    'r-len':   v => v.length >= 8,
+    'r-upper': v => /[A-Z]/.test(v),
+    'r-num':   v => /\d/.test(v),
+    'r-sym':   v => /[!@#$%^&*()\-_=+\[\]{};':"\\|,.<>/?`~]/.test(v),
+  };
+
+  pwdInput.addEventListener('input', () => {
+    const v = pwdInput.value;
+    for (const [id, test] of Object.entries(ruleMap)) {
+      document.getElementById(id).classList.toggle('ok', test(v));
+    }
+  });
+
+  /* Submit */
+  const form  = document.getElementById('regForm');
+  const toast = document.getElementById('toast');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+    form.reset();
+    document.querySelectorAll('.rule').forEach(r => r.classList.remove('ok'));
+  });
+</script>
+
+</body>
+</html>
