@@ -1,6 +1,9 @@
 # Configurația de Securitate și Redirecționare la Nivel de Edge
 # proiectul_parctica_ziua9 — Zen Yoga
 
+[build]
+  publish = "."
+
 # Redirecționare HTTP → HTTPS (301 Permanent)
 [[redirects]]
   from = "http://*"
@@ -31,7 +34,7 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
     # Content Security Policy (CSP) restrictiv
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; frame-src https://www.youtube.com https://www.openstreetmap.org;"
 
     # Controlul transmiterii informațiilor despre sursa accesării
     Referrer-Policy = "strict-origin-when-cross-origin"
