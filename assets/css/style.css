@@ -536,7 +536,6 @@ footer {
     align-items: start;
 }
 
-/* PĂTRATUL ALB (CONTACT CARD) */
 .contact-card {
     background: #ffffff;
     color: #333;
@@ -554,9 +553,8 @@ footer {
     font-size: 15px;
 }
 
-/* TITLURILE VERZI (Locație/Contact) */
 .footer-title {
-    color: #2ecc71; /* Verdele deschis din screenshot */
+    color: #2ecc71;
     font-size: 18px;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -621,10 +619,6 @@ footer {
     padding-top: 20px;
     border-top: 1px solid rgba(255,255,255,0.1);
 }
-/* SECTIUNEA PRETURI */
-/* ===== SECTIUNEA PRETURI ===== */
-
-/* 1. CULORI DIN TEMA SITE-ULUI: brun #5b4343 + verde #0b4f2f / #3f724d */
 .preturi-section {
     background: #f6f3f1;
     padding: 80px 20px;
@@ -645,8 +639,6 @@ footer {
     font-weight: bold;
     margin-bottom: 30px;
 }
-
-/* 4. RESPONSIVITATE: overflow-x: auto pentru mobil */
 .table-wrapper {
     max-width: 1000px;
     margin: 0 auto;
@@ -664,7 +656,6 @@ footer {
     font-size: 15px;
 }
 
-/* 1. Header cu culoarea brunului din tema */
 .preturi-table thead tr:first-child {
     background: linear-gradient(135deg, #5b4343 0%, #3d2d2d 100%);
     color: white;
@@ -674,8 +665,6 @@ footer {
     background: #4a3535;
     color: #f0e6e6;
 }
-
-/* 3. STICKY HEADER: th rămâne fix la scroll */
 .preturi-table thead th {
     padding: 14px 20px;
     font-weight: 600;
@@ -693,7 +682,6 @@ footer {
     transition: background 0.2s, color 0.2s;
 }
 
-/* 2. HOVER PRO: evidențiere completă a rândului cu culoarea verde a temei */
 .preturi-table tbody tr {
     transition: background 0.2s, box-shadow 0.2s;
 }
@@ -717,7 +705,6 @@ footer {
     background: #faf5f0;
 }
 
-/* Rândul Miercuri cu verde din tema */
 .row-gratuit {
     background: #e8f1ec;
     color: #0b4f2f;
@@ -736,8 +723,6 @@ footer {
         padding: 10px 8px;
     }
 }
-
-/* ===== SECTIUNEA VIDEO & HARTA ===== */
 .media-section {
     background: #f6f3f1;
     padding: 80px 20px;
@@ -773,14 +758,12 @@ footer {
     margin-bottom: 20px;
     opacity: 0.85;
 }
-
-/* 3. RESPONSIVITATE: iframe-urile nu depășesc lățimea ecranului */
 .video-wrapper,
 .map-wrapper {
     position: relative;
     width: 100%;
     max-width: 100%;
-    padding-bottom: 56.25%; /* aspect ratio 16:9 */
+    padding-bottom: 56.25%;
     height: 0;
     border-radius: 16px;
     overflow: hidden;
