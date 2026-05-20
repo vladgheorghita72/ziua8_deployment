@@ -1,0 +1,1142 @@
+/* Lighthouse: font-display:swap previne FOIT (Flash of Invisible Text) */
+@font-face{font-family:"Times New Roman";src:local("Times New Roman");font-display:swap;}
+img{max-width:100%;height:auto;}
+.video-wrapper iframe{aspect-ratio:16/9;width:100%;height:auto;}
+
+
+:root {
+  --atom-brown-900: #3d2d2d;
+  --atom-brown-700: #5b4343;
+  --atom-brown-400: #9c7c7c;
+  --atom-brown-100: #f6f3f1;
+  --atom-green-900: #0b4f2f;
+  --atom-green-700: #3f724d;
+  --atom-green-400: #7fbf9f;
+  --atom-green-100: #e8f1ec;
+  --atom-white:     #ffffff;
+  --atom-black:     #0a0a0a;
+  --atom-gray-800:  #1e1e1e;
+  --atom-gray-600:  #333333;
+  --atom-gray-200:  #e8e0d8;
+
+  --atom-neon-green: #00ff9d;
+  --atom-neon-red:   #ff4466;
+  --atom-neon-blue:  #00cfff;
+
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 80px;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition-fast:   0.2s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --font-body:    'Segoe UI', Arial, sans-serif;
+  --font-heading: Georgia, serif;
+}
+:root {
+  --color-bg:           var(--atom-brown-100);
+  --color-bg-alt:       var(--atom-white);
+  --color-bg-card:      var(--atom-white);
+  --color-bg-header:    rgba(255,255,255,0.85);
+  --color-bg-hero:      linear-gradient(135deg, var(--atom-brown-700) 0%, var(--atom-brown-900) 100%);
+  --color-bg-section:   var(--atom-brown-100);
+  --color-bg-footer:    #2c2626;
+
+  --color-text-primary:   var(--atom-gray-600);
+  --color-text-heading:   var(--atom-brown-700);
+  --color-text-hero:      var(--atom-white);
+  --color-text-nav:       var(--atom-green-900);
+  --color-text-accent:    var(--atom-green-900);
+  --color-text-footer:    #ccc;
+
+  --color-border:         var(--atom-gray-200);
+  --color-border-focus:   var(--atom-green-700);
+
+  --color-table-header:   var(--atom-brown-700);
+  --color-table-header2:  #4a3535;
+  --color-table-row-alt:  #faf5f0;
+  --color-table-gratuit:  var(--atom-green-100);
+
+  --color-btn-bg:         var(--atom-green-900);
+  --color-btn-text:       var(--atom-white);
+  --color-btn-hover:      var(--atom-green-700);
+
+  --shadow-card: 0 8px 30px rgba(0,0,0,0.10);
+  --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+body.dark-theme {
+  --color-bg:           var(--atom-gray-800);
+  --color-bg-alt:       #141414;
+  --color-bg-card:      #252525;
+  --color-bg-header:    rgba(20,20,20,0.92);
+  --color-bg-section:   #1a1a1a;
+  --color-bg-footer:    #0d0d0d;
+
+  --color-text-primary:   #d0d0d0;
+  --color-text-heading:   #e8c8a0;
+  --color-text-hero:      var(--atom-white);
+  --color-text-nav:       var(--atom-neon-green);
+  --color-text-accent:    var(--atom-neon-green);
+  --color-text-footer:    #888;
+
+  --color-border:         #333;
+  --color-border-focus:   var(--atom-neon-green);
+
+  --color-table-header:   #2a2a2a;
+  --color-table-header2:  #1e1e1e;
+  --color-table-row-alt:  #222;
+  --color-table-gratuit:  #1a2e1a;
+
+  --color-btn-bg:         var(--atom-neon-green);
+  --color-btn-text:       var(--atom-black);
+  --color-btn-hover:      var(--atom-green-400);
+
+  --shadow-card: 0 8px 30px rgba(0,255,157,0.08);
+  --shadow-hover: 0 20px 40px rgba(0,255,157,0.18);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+header {
+    background-color: var(--color-bg-header);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: background-color var(--transition-smooth);
+}
+
+.logo img {
+    height: 50px;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    color: var(--color-text-nav);
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color var(--transition-fast);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #7fff7f, transparent);
+    border-radius: 2px;
+    transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.hero {
+    background: linear-gradient(135deg, #5b4343 0%, #3d2d2d 100%);
+    position: relative;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 40px;
+    transform: rotate(45deg);
+}
+
+.hero-content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.img-box img {
+    width: 280px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 50px 5px 50px 5px;
+    box-shadow: 20px 20px 0px rgba(11, 79, 47, 0.3);
+}
+
+.text-box {
+    width: 450px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px);
+}
+
+.servicii {
+    background: #5b4343;
+    background-image: radial-gradient(#6d5252 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+/* 1. FLEXBOX - inlocuieste grid-ul vechi */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    /* 2. GAP - spatiere uniforma intre carduri */
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1100px;
+    padding: 0 20px;
+    justify-content: center;
+}
+
+.card {
+    flex: 0 1 calc(33.333% - 16px);
+    box-sizing: border-box;
+    background: var(--color-bg-card);
+    color: var(--color-text-primary);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    /* GPU layer pentru fiecare card */
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    /* Staggered entrance via --i inline variable */
+    animation: cardEntrance 0.6s var(--transition-smooth) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card:hover {
+    transform: translateY(-12px) translateZ(0);
+    box-shadow: var(--shadow-hover);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.despre {
+    background: #ffffff;
+    color: #333;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.despre-content {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+}
+
+.circle {
+    position: relative;
+    order: 1;
+
+}
+
+.circle::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px dashed #0b4f2f;
+    border-radius: 50%;
+}
+
+.circle img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+.despre-content .text-box {
+    order: 2;
+}
+
+@media (max-width: 600px) {
+    .despre-content {
+        flex-direction: column;
+    }
+    .circle { order: 1; }
+    .despre-content .text-box { order: 2; }
+
+    /* 3. RESPONSIVITATE carduri: 100% latime pe mobil */
+    .card {
+        flex: 0 1 100%;
+        min-width: unset;
+    }
+}
+
+/* Tableta: 2 coloane */
+@media (min-width: 601px) and (max-width: 900px) {
+    .card {
+        flex: 0 1 calc(50% - 15px);
+    }
+}
+}
+
+
+footer {
+    background: #2c2626;
+    color: #ccc;
+    padding: 40px;
+    text-align: center;
+    border-top: 4px solid #0b4f2f;
+}
+
+
+.contact-section {
+    background: #5b4343;
+    background-image: radial-gradient(#6d5252 1px, transparent 1px);
+    background-size: 30px 30px;
+    padding: 80px 20px;
+}
+
+.registration-box {
+    max-width: 700px;
+    margin: auto;
+}
+
+.form-card {
+    background: #f6f3f1;
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-header h2 {
+    color: #5b4343;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.form-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+
+fieldset {
+    border: 2px solid #ddd2ca;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    background: white;
+}
+
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: #5b4343;
+    letter-spacing: 1px;
+}
+
+
+.floating-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.floating-group input,
+.floating-group textarea,
+.floating-group select {
+    width: 100%;
+    padding: 12px 10px;
+    border: 2px solid #d9cdc4;
+    border-radius: 15px;
+    background: #f8f5f3;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.floating-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.floating-group label {
+    position: absolute;
+    left: 15px;
+    top: 18px;
+    background: #f8f5f3;
+    padding: 0 6px;
+    color: #9b8d84;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+
+.floating-group input:focus + label,
+.floating-group input:not(:placeholder-shown) + label,
+.floating-group textarea:focus + label,
+.floating-group textarea:not(:placeholder-shown) + label,
+.floating-group select:focus + label,
+.floating-group select:valid + label {
+
+    top: -10px;
+    font-size: 12px;
+    color: #0b4f2f;
+}
+
+
+.floating-group input:focus,
+.floating-group textarea:focus,
+.floating-group select:focus {
+    border-color: #0b4f2f;
+    box-shadow: 0 0 12px rgba(11,79,47,0.15);
+}
+
+
+.error-msg {
+    display: none;
+    color: #cc0000;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.floating-group input:invalid:focus ~ .error-msg,
+.floating-group textarea:invalid:focus ~ .error-msg,
+.floating-group select:invalid:focus ~ .error-msg {
+    display: block;
+}
+
+
+.char-limit {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #888;
+    text-align: right;
+}
+
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    background: #3f724d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.submit-btn:hover {
+    background: #2f5d3d;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    animation: loading 0.5s linear infinite;
+}
+
+@keyframes loading {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.98);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .form-card {
+        padding: 25px;
+    }
+
+}
+
+footer {
+    background: #2c2626;
+    color: #ccc;
+    padding: 50px 20px;
+    border-top: 4px solid #0b4f2f;
+}
+
+
+.footer-info {
+    display: flex;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.contact-card {
+    background: #ffffff;
+    color: #333;
+    padding: 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: left;
+
+}
+
+.contact-col p {
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+.footer-title {
+    color: #2ecc71;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+/* HARTA */
+.map-frame img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.copyright {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.5;
+}
+
+/* REZOLVARE PENTRU MOBIL */
+@media (max-width: 850px) {
+    .footer-info {
+        grid-template-columns: 1fr;
+    }
+    .contact-card {
+        flex-direction: column;
+        padding: 25px;
+    }
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 40px;
+}
+
+.footer-info h4,
+.footer-map h4 {
+    color: #7fff7f;
+    margin-bottom: 20px;
+}
+
+.footer-info p {
+    line-height: 1.8;
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* =========================================================================
+   ZIUA 11 — PERECHEA I: CROSS-BROWSER AUDIT & FEATURE QUERIES
+   Cross-Browser Audit & Feature Queries Designed by: Nume Prenume | Data: 19.05.2026
+   ========================================================================= */
+
+/* =========================================================================
+   1. STILURI DE BAZĂ & FALLBACK (Compatibilitate Universală - Flexbox)
+   ========================================================================= */
+.adaptive-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px;
+  background-color: #0f172a; /* Fundal solid închis */
+}
+
+.adaptive-card {
+  flex: 1 1 calc(33.333% - 20px);
+  min-width: 280px;
+  background-color: #1e293b; /* Culoare solidă (fără transparență sau blur) */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 30px;
+  color: #f8fafc;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.adaptive-card__header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adaptive-card__body {
+  color: #94a3b8;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================================================
+   2. REFORMARE LA GRID (Browsere Moderne - Detecție display: grid)
+   ========================================================================= */
+@supports (display: grid) {
+  .adaptive-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+
+  .adaptive-card {
+    /* Resetăm lățimile calculate pentru Flexbox deoarece Grid preia controlul */
+    flex: none;
+    min-width: 0;
+  }
+}
+
+/* =========================================================================
+   3. REFORMARE OPTICĂ (Detecție backdrop-filter pentru Glassmorphism)
+   ========================================================================= */
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .adaptive-card {
+    /* Transformăm cardul solid într-un element ultra-modern refractiv */
+    background-color: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .adaptive-showcase {
+    /* Adăugăm un gradient complex de fundal pentru a evidenția efectul de blur */
+    background: radial-gradient(circle at top left, #1e1b4b, #090514);
+  }
+}
+
+/* =========================================================================
+   4. BONUS — @supports not: Fallback optic pentru browsere fără backdrop-filter
+   The "Not" Operator Challenge (Criterii RC 251)
+   ========================================================================= */
+@supports not (backdrop-filter: blur(10px)) {
+  .adaptive-card {
+    /* Compensăm lipsa de adâncime vizuală cu umbră intensă solidă */
+    box-shadow:
+      0 4px 6px rgba(0, 0, 0, 0.4),
+      0 20px 50px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    /* Gradient de fundal alternativ pentru textură vizuală în locul blur-ului */
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(165, 180, 252, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
+  }
+}
+
+/* =========================================================================
+   5. BONUS — Subgrid Fallback (aliniere titluri și corp indiferent de lungimea textului)
+   ========================================================================= */
+@supports (grid-template-rows: subgrid) {
+  .adaptive-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+  }
+}
+/* END ZIUA 11 ============================================================= */
+
+/* =========================================================================
+   ADĂUGĂRI ZIUA 11 — index.html specifice
+   ========================================================================= */
+
+/* Servicii: forțăm exact 3 coloane pe desktop */
+@media (min-width: 901px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .card {
+    flex: unset;
+    min-width: 0;
+  }
+}
+
+/* Contact footer — aranjat frumos */
+#contact {
+  background: #2c2626;
+  color: #ccc;
+  padding: 60px 20px;
+  border-top: 4px solid #0b4f2f;
+}
+
+#contact .footer-info {
+  display: flex;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+#contact .contact-card {
+  background: #3a2e2e;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  text-align: left;
+}
+
+#contact .contact-card h3,
+#contact .contact-card .accent-title {
+  color: #7fff7f;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  grid-column: 1 / -1;
+}
+
+#contact .contact-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#contact .contact-column p {
+  margin: 0;
+  font-size: 15px;
+  color: #ccc;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#contact .copyright {
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+@media (max-width: 650px) {
+  #contact .contact-card {
+    grid-template-columns: 1fr;
+    padding: 30px 25px;
+    gap: 20px;
+  }
+}
+
+/* =========================================================================
+   DARK MODE — Override pentru toate secțiunile cu culori hardcoded
+   Activat când body are clasa .dark-theme
+   ========================================================================= */
+
+/* Hero */
+body.dark-theme .hero {
+  background: linear-gradient(135deg, #1a1010 0%, #0d0808 100%);
+}
+
+body.dark-theme .text-box {
+  background: rgba(30, 30, 30, 0.95);
+  color: #d0d0d0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* Servicii */
+body.dark-theme .servicii {
+  background: #141414;
+  background-image: radial-gradient(#222 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+body.dark-theme .card {
+  background: #252525;
+  color: #d0d0d0;
+  box-shadow: 0 8px 30px rgba(0,255,157,0.08);
+}
+
+/* Despre */
+body.dark-theme .despre {
+  background: #1a1a1a;
+  color: #d0d0d0;
+}
+
+/* Formular contact */
+body.dark-theme .contact-section {
+  background: #141414;
+  background-image: radial-gradient(#222 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+body.dark-theme .form-card {
+  background: #1e1e1e;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+body.dark-theme .form-header h2 {
+  color: #e8c8a0;
+}
+
+body.dark-theme fieldset {
+  background: #252525;
+  border-color: #333;
+}
+
+body.dark-theme legend {
+  color: #e8c8a0;
+}
+
+body.dark-theme .floating-group input,
+body.dark-theme .floating-group textarea,
+body.dark-theme .floating-group select {
+  background: #1e1e1e;
+  border-color: #444;
+  color: #d0d0d0;
+}
+
+body.dark-theme .floating-group label {
+  background: #1e1e1e;
+  color: #888;
+}
+
+body.dark-theme .submit-btn {
+  background: #00ff9d;
+  color: #0a0a0a;
+}
+
+body.dark-theme .submit-btn:hover {
+  background: #7fbf9f;
+}
+
+/* Prețuri */
+body.dark-theme .preturi-section {
+  background: #1a1a1a;
+}
+
+body.dark-theme .preturi-section h2 {
+  color: #e8c8a0;
+}
+
+body.dark-theme .preturi-table {
+  background: #252525;
+}
+
+body.dark-theme .preturi-table tbody td {
+  border-color: #333;
+  color: #d0d0d0;
+}
+
+body.dark-theme .preturi-table tbody tr:hover {
+  background: #1a2e1a !important;
+}
+
+body.dark-theme .row-highlight {
+  background: #222;
+}
+
+body.dark-theme .row-gratuit {
+  background: #1a2e1a;
+}
+
+body.dark-theme .row-gratuit td {
+  color: #00ff9d;
+}
+
+body.dark-theme .zi-cell {
+  color: #e8c8a0;
+}
+
+/* Media */
+body.dark-theme .media-section {
+  background: #141414;
+}
+
+body.dark-theme .media-title {
+  color: #e8c8a0;
+}
+
+/* Footer contact */
+body.dark-theme #contact {
+  background: #0d0d0d;
+}
+
+body.dark-theme #contact .contact-card {
+  background: #1a1a1a;
+  border-color: rgba(255,255,255,0.08);
+}
+
+body.dark-theme #contact .contact-column p {
+  color: #aaa;
+}
+
+/* Adaptive showcase */
+body.dark-theme .adaptive-card {
+  background-color: #1e293b;
+}
+.preturi-section {
+    background: #f6f3f1;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.preturi-section h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #5b4343;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.preturi-subtitle {
+    color: #0b4f2f;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+.table-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.preturi-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 15px;
+}
+
+.preturi-table thead tr:first-child {
+    background: linear-gradient(135deg, #5b4343 0%, #3d2d2d 100%);
+    color: white;
+}
+
+.preturi-table thead tr:last-child {
+    background: #4a3535;
+    color: #f0e6e6;
+}
+.preturi-table thead th {
+    padding: 14px 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255,255,255,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.preturi-table tbody td {
+    padding: 14px 20px;
+    border: 1px solid #e8e0d8;
+    color: #333;
+    transition: background 0.2s, color 0.2s;
+}
+
+.preturi-table tbody tr {
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.preturi-table tbody tr:hover {
+    background: #e8f1ec !important;
+    box-shadow: inset 4px 0 0 #3f724d;
+}
+
+.preturi-table tbody tr:hover td {
+    color: #0b4f2f;
+    font-weight: 500;
+}
+
+.zi-cell {
+    font-weight: 600;
+    color: #5b4343;
+}
+
+.row-highlight {
+    background: #faf5f0;
+}
+
+.row-gratuit {
+    background: #e8f1ec;
+    color: #0b4f2f;
+}
+
+.row-gratuit td {
+    color: #0b4f2f;
+}
+
+@media (max-width: 700px) {
+    .preturi-table {
+        font-size: 13px;
+    }
+    .preturi-table thead th,
+    .preturi-table tbody td {
+        padding: 10px 8px;
+    }
+}
+.media-section {
+    background: #f6f3f1;
+    padding: 80px 20px;
+}
+
+.media-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.media-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.media-title {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #5b4343;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.media-subtitle {
+    color: #0b4f2f;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+.video-wrapper,
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+}
+
+.video-wrapper iframe,
+.map-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 16px;
+}
+
+@media (max-width: 800px) {
+    .media-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .media-title {
+        font-size: 22px;
+    }
+}

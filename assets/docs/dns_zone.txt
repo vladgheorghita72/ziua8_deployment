@@ -1,0 +1,69 @@
+; =========================================================================
+; RFC 1035 ZONE FILE - CONFIGURARE DNS ENTERPRISE
+; Domeniu Autoritar: vladislav.rc251.utm.md
+; Configurat de: Vladislav Gheorghița | Data: 18.05.2026
+; =========================================================================
+
+$ORIGIN vladislav.rc251.utm.md.
+$TTL 3600 ; TTL Implicit Global: 1 oră
+
+; -------------------------------------------------------------------------
+; 1. ÎNREGISTRAREA START OF AUTHORITY (SOA)
+; -------------------------------------------------------------------------
+@   IN  SOA  ns1.rc251.utm.md. admin.vladislav.rc251.utm.md. (
+            2026051801 ; Serial: Format YYYYMMDDNN (Data curentă + Versiunea 01)
+            7200       ; Refresh: Interval de interogare pentru serverele Secondary (2 ore)
+            3600       ; Retry: Interval de reîncercare în caz de eșec (1 oră)
+            1209600    ; Expire: Limita de timp pentru validitatea datelor offline (2 săptămâni)
+            1800       ; Minimum TTL: Cache negativ pentru interogări eșuate (30 minute)
+)
+
+; -------------------------------------------------------------------------
+; 2. NAMESERVERS (NS) - Delegarea autorității
+; -------------------------------------------------------------------------
+@   IN  NS   ns1.rc251.utm.md.
+@   IN  NS   ns2.rc251.utm.md.
+
+; -------------------------------------------------------------------------
+; 3. ADRESE IP PRIMARE (A Records) - Maparea către serverele Cloud
+; -------------------------------------------------------------------------
+@   IN  A    75.2.60.5
+@   IN  A    99.83.190.102
+
+; -------------------------------------------------------------------------
+; 4. SUBDOMENII ȘI ALIASE (CNAME Records)
+; -------------------------------------------------------------------------
+; Sarcina modificată: www indică direct site-ul tău de pe Netlify ca FQDN
+www IN  CNAME zen-yoga.netlify.app.
+
+; -------------------------------------------------------------------------
+; 5. CONFIGURARE EMAIL CU PRIORITĂȚI (MX Records)
+; -------------------------------------------------------------------------
+@   IN  MX  10 mail.rc251.utm.md.
+@   IN  MX  20 backup-mail.rc251.utm.md.
+mail IN A   193.226.50.12 ; IP-ul serverului de mail UTM
+
+; -------------------------------------------------------------------------
+; 6. SECURIZARE PORTFOLIO & VERIFICARE DOMENIU (TXT Records)
+; -------------------------------------------------------------------------
+@   IN  TXT  "google-site-verification=UX251_UTM_ENGINEERING_VERIFIED"
+
+; Sarcina modificată (SPF Ultra-permisiv pentru analiză):
+@   IN  TXT  "v=spf1 mx ip4:1.2.3.4 ~all"
+
+; ARGUMENTARE SECURITATE SPF:
+; Varianta inițială "v=spf1 mx -all" este net superioară din punct de vedere al securității deoarece:
+; 1. Folosește mecanismul "-all" (Hard Fail), care instruiește serverele receptoare să RESPINGĂ direct
+;    orice e-mail care nu vine de pe IP-urile MX autorizate. Noua variantă folosește "~all" (Soft Fail), 
+;    ceea ce înseamnă că e-mailurile falsificate vor fi doar marcate ca suspecte (ajung în Spam), permițând indirect spoofing-ul.
+; 2. Varianta inițială limita trimiterea strict la infrastructura de mail UTM, în timp ce adăugarea "ip4:1.2.3.4" 
+;    extinde perimetrul de încredere către o adresă IP externă pe care nu o controlăm.
+
+; Politica DMARC: Se recomandă respingerea (reject) totală a e-mailurilor falsificate
+_dmarc IN TXT "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc-reports@vladislav.rc251.utm.md"
+
+; -------------------------------------------------------------------------
+; 7. CONTROL CERTIFICARE SSL (CAA Records)
+; -------------------------------------------------------------------------
+@   IN  CAA  0 issue "letsencrypt.org"
+@   IN  CAA  0 iodef "mailto:security-alerts@vladislav.rc251.utm.md"

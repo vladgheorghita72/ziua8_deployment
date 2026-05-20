@@ -1,0 +1,40 @@
+# Configurația de Securitate și Redirecționare la Nivel de Edge
+# proiectul_parctica_ziua10 — Zen Yoga
+
+[build]
+  publish = "."
+
+# Redirecționare HTTP → HTTPS (301 Permanent)
+[[redirects]]
+  from = "http://*"
+  to = "https://:splat"
+  status = 301
+  force = true
+
+# Pagina personalizată 404 (fără schimbarea URL-ului)
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Antete de securitate pentru toate paginile
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Blocarea tentativelor de încadrare în iFrames (Previne Clickjacking)
+    X-Frame-Options = "DENY"
+
+    # Prevenirea analizării tipului de fișier de către browser (MIME Sniffing)
+    X-Content-Type-Options = "nosniff"
+
+    # Activarea filtrului de XSS în browserele mai vechi
+    X-XSS-Protection = "1; mode=block"
+
+    # Forțarea utilizării HTTPS timp de 1 an (HSTS)
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # Content Security Policy (CSP) - Permite scripturi locale, stiluri din cdnjs, video YouTube și hartă OpenStreetMap
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; frame-src https://www.youtube.com https://www.openstreetmap.org;"
+
+    # Controlul transmiterii informațiilor despre sursa accesării
+    Referrer-Policy = "strict-origin-when-cross-origin"

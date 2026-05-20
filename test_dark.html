@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { background: white; color: black; }
+body.dark { background: #111; color: white; }
+button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<button onclick="document.body.classList.toggle('dark'); this.textContent = document.body.classList.contains('dark') ? 'Light' : 'Dark'">Dark</button>
+<p>Dacă fundalul se schimbă, dark mode funcționează.</p>
+</body>
+</html>

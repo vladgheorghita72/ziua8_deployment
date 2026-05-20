@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+.AppleDouble
+__MACOSX/
+
+# Windows
+Thumbs.db
+
+# Editors
+.vscode/
+*.swp
+
+# Deployment artifacts
+.netlify/
+.vercel/

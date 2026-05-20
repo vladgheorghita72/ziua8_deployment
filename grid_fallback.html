@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Browser Audit & Feature Queries | Ziua 11</title>
+    <!-- Cross-Browser Audit & Feature Queries Designed by: Gheorghița Vladislav | Data: 19.05.2026 -->
+    <link rel="stylesheet" href="assets/css/style.min.css">
+    <style>
+        /* =========================================================================
+           STILURI LOCALE PENTRU PAGINA DE TEST ZIUA 11
+           ========================================================================= */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #090514;
+            color: #f8fafc;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 60px 20px 20px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.8rem);
+            letter-spacing: 0.05em;
+            color: #a5b4fc;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #94a3b8;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            margin: 20px auto 0;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(165, 180, 252, 0.1);
+            border: 1px solid rgba(165, 180, 252, 0.3);
+            color: #a5b4fc;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================================
+           1. STILURI DE BAZĂ & FALLBACK (Compatibilitate Universală - Flexbox)
+           ========================================================================= */
+        .adaptive-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 40px;
+            background-color: #0f172a; /* Fundal solid închis */
+        }
+
+        .adaptive-card {
+            flex: 1 1 calc(33.333% - 20px);
+            min-width: 280px;
+            background-color: #1e293b; /* Culoare solidă (fără transparență sau blur) */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            color: #f8fafc;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .adaptive-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .adaptive-card__header {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            letter-spacing: 0.05em;
+        }
+
+        .adaptive-card__body {
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* =========================================================================
+           2. REFORMARE LA GRID (Browsere Moderne - Detecție display: grid)
+           ========================================================================= */
+        @supports (display: grid) {
+            .adaptive-showcase {
+                display: grid;
+                /* Înlocuim comportamentul de flex-wrap cu un grid auto-adaptabil complex */
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+            }
+
+            .adaptive-card {
+                /* Resetăm lățimile calculate pentru Flexbox deoarece Grid preia controlul */
+                flex: none;
+                min-width: 0;
+            }
+        }
+
+        /* =========================================================================
+           3. REFORMARE OPTICĂ (Detecție backdrop-filter pentru Glassmorphism)
+           ========================================================================= */
+        @supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+            .adaptive-card {
+                /* Transformăm cardul solid într-un element ultra-modern refractiv */
+                background-color: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .adaptive-showcase {
+                /* Adăugăm un gradient complex de fundal pentru a evidenția efectul de blur */
+                background: radial-gradient(circle at top left, #1e1b4b, #090514);
+            }
+        }
+
+        /* =========================================================================
+           4. BONUS — @supports not: Fallback pentru browsere FĂRĂ backdrop-filter
+           Sarcina "The Not Operator Challenge" (RC 251)
+           ========================================================================= */
+        @supports not (backdrop-filter: blur(10px)) {
+            .adaptive-card {
+                /* Compensăm lipsa de adâncime vizuală cu o umbră intensă solidă */
+                box-shadow:
+                    0 4px 6px rgba(0, 0, 0, 0.4),
+                    0 20px 50px rgba(0, 0, 0, 0.6),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                /* Imagine de fundal alternativă — pattern subtil pentru textură vizuală */
+                background-image:
+                    radial-gradient(circle at 20% 20%, rgba(165, 180, 252, 0.06) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.04) 0%, transparent 50%);
+            }
+        }
+
+        /* =========================================================================
+           5. BONUS — Subgrid Fallback (Aliniere perfectă titluri și corp de text)
+           ========================================================================= */
+        @supports (grid-template-rows: subgrid) {
+            .adaptive-showcase {
+                /* Cu subgrid activ, cardurile partajează același sistem de rânduri */
+                grid-template-rows: auto;
+            }
+
+            .adaptive-card {
+                display: grid;
+                grid-template-rows: subgrid;
+                grid-row: span 2;
+            }
+        }
+
+        /* Indicator vizual: care tehnologie este activă */
+        .tech-indicators {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px 40px 0;
+        }
+
+        .tech-pill {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid;
+        }
+
+        .tech-pill.flex {
+            background: rgba(251, 191, 36, 0.1);
+            border-color: rgba(251, 191, 36, 0.3);
+            color: #fbbf24;
+        }
+
+        .tech-pill.grid {
+            background: rgba(52, 211, 153, 0.1);
+            border-color: rgba(52, 211, 153, 0.3);
+            color: #34d399;
+        }
+
+        .tech-pill.glass {
+            background: rgba(165, 180, 252, 0.1);
+            border-color: rgba(165, 180, 252, 0.3);
+            color: #a5b4fc;
+        }
+
+        .section-label {
+            text-align: center;
+            padding: 40px 20px 0;
+            color: #475569;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Realizat de: Nume Gheorghița Vladislav| Ziua 11 - Perechea 1 -->
+
+    <div class="page-header">
+        <h1>Cross-Browser Audit & Feature Queries</h1>
+        <p>Progressive Enhancement cu <code>@supports</code> — Grid, Glassmorphism și Fallback Structural</p>
+        <span class="badge">Ziua 11 · Perechea I · 19.05.2026</span>
+    </div>
+
+    <!-- Indicatori tehnologii active -->
+    <div class="tech-indicators">
+        <span class="tech-pill flex">✔ Flexbox Fallback</span>
+        <span class="tech-pill grid">✔ CSS Grid (@supports)</span>
+        <span class="tech-pill glass">✔ Glassmorphism (@supports)</span>
+    </div>
+
+    <p class="section-label">Secțiunea Adaptive Showcase</p>
+
+    <!-- =====================================================
+         BLOC DE TEST PRINCIPAL — Cerința Ziua 11 Perechea 1
+         ===================================================== -->
+    <section class="adaptive-showcase">
+        <!-- Cross-Browser Audit & Feature Queries Designed by: Gheorghița Vladislav | Data: 19.05.2026 -->
+
+        <div class="adaptive-card">
+            <div class="adaptive-card__header">Modulul 01</div>
+            <p class="adaptive-card__body">Sistem de interfață rezistent la erori și compatibil retroactiv.</p>
+        </div>
+
+        <div class="adaptive-card">
+            <div class="adaptive-card__header">Modulul 02</div>
+            <p class="adaptive-card__body">Fallback automat la nivel de layout engine prin Feature Queries.</p>
+        </div>
+
+        <div class="adaptive-card">
+            <div class="adaptive-card__header">Modulul 03</div>
+            <p class="adaptive-card__body">Suport complet pentru randare pe GPU sau CPU legacy.</p>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding: 40px 20px; color: #334155; font-size: 0.8rem;">
+        <!-- Cross-Browser Audit & Feature Queries Designed by: Nume Prenume | Data: 19.05.2026 -->
+        Zen Yoga · Ziua 11 · Progressive Enhancement · @supports Grid + Glassmorphism + not Fallback
+    </footer>
+
+</body>
+</html>
